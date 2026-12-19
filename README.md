@@ -48,7 +48,7 @@ Isi `.env` (satu baris):
 WMS_PASS=password wifi WMS Anda
 ```
 
-Pengaturan lain berupa konstanta di bagian atas `wms_login.py`:
+Pengaturan lain berupa konstanta di bagian atas `main.py`:
 
 | Konstanta | Bawaan | Fungsi |
 |---|---|---|
@@ -67,8 +67,8 @@ Kalau akun Anda login **manual** (username dan password diketik di form), userna
 ## Pemakaian
 
 ```bash
-python3 wms_login.py --check    # cek status sekali, tanpa login
-python3 wms_login.py            # jalan terus (long-running)
+python3 main.py --check    # cek status sekali, tanpa login
+python3 main.py            # jalan terus (long-running)
 ```
 
 Contoh keluaran `--check`: `status: online  http=120ms`.
@@ -87,7 +87,7 @@ Wants=network-online.target
 Type=simple
 User=youruser
 WorkingDirectory=/home/youruser/wms-login
-ExecStart=/usr/bin/python3 /home/youruser/wms-login/wms_login.py
+ExecStart=/usr/bin/python3 /home/youruser/wms-login/main.py
 Restart=on-failure
 RestartSec=30
 
@@ -154,7 +154,7 @@ USE_PROCD=1
 
 start_service() {
     procd_open_instance
-    procd_set_param command /usr/bin/python3 /opt/wms-login/wms_login.py
+    procd_set_param command /usr/bin/python3 /opt/wms-login/main.py
     procd_set_param respawn 3600 30 0
     procd_set_param stdout 1
     procd_set_param stderr 1
@@ -169,7 +169,7 @@ Lalu: `chmod +x /etc/init.d/wms-login && /etc/init.d/wms-login enable && /etc/in
 RouterOS tidak menjalankan Python secara langsung. Pilihan, dari yang paling disarankan:
 
 1. **Jalankan di perangkat lain di LAN** (STB/SBC, Raspberry Pi, PC, atau server) persis seperti panduan Armbian di atas. Pastikan lalu lintas perangkat itu keluar lewat MikroTik (NAT/masquerade) dan lihat bagian "perangkat mana yang terotorisasi" di atas.
-2. **Fitur Container RouterOS v7** (hanya di perangkat dengan arsitektur ARM/ARM64/x86, perlu paket `container`, mode perangkat diaktifkan, dan sebaiknya storage eksternal). Pakai image Python yang sudah ditambah `requests`, lalu mount folder berisi `wms_login.py` dan `.env`. Tidak semua model mampu, dan belum diuji.
+2. **Fitur Container RouterOS v7** (hanya di perangkat dengan arsitektur ARM/ARM64/x86, perlu paket `container`, mode perangkat diaktifkan, dan sebaiknya storage eksternal). Pakai image Python yang sudah ditambah `requests`, lalu mount folder berisi `main.py` dan `.env`. Tidak semua model mampu, dan belum diuji.
 3. **Scripting RouterOS** (`/tool fetch`) tidak disarankan: login ini butuh parsing HTML, perakitan username, dan token MD5 dengan jam server, yang tidak praktis ditiru di sana.
 
 ## Batasan
