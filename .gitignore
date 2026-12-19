@@ -1,0 +1,9 @@
+# rahasia & data lokal -- JANGAN di-commit
+.env
+state.json
+state.json.tmp
+portal_dump.html
+*.log
+*.log.*
+*.lock
+__pycache__/
